@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: weather-tracker
+spec:
+  # This runs exactly once at the top of every hour
+  schedule: "0 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: weather-app
+            image: ghcr.io/iankariuki26/weather-app:latest
+            imagePullPolicy: Always
+            env:
+              - name: S3_BUCKET
+                value: "dp3-epj7rf"
+              - name: DYNAMO_TABLE
+                value: "cville-weather-tracking"
+          restartPolicy: OnFailure
